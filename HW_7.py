@@ -621,221 +621,260 @@
 
 
 
-########## Question 6: K-Means - Music Listener Clustering ##########
+# ########## Question 6: K-Means - Music Listener Clustering ##########
 
-import pandas as pd
+# import pandas as pd
 
-# Create the listener dataset
-listener_data = pd.DataFrame({
-    "weekly_listening_hours": [
-        9.4, 3.0, 4.6, 29.3, 27.2, 9.6, 31.9, 16.8,
-        8.2, 12.3, 4.7, 8.8, 32.3, 8.2, 21.8, 1.4,
-        5.8, 25.3, 22.7, 22.2, 15.7, 2.2, 31.5, 25.1,
-        2.5, 12.3, 32.4, 4.7, 4.0, 25.9, 4.8, 3.3,
-        2.2, 4.4, 11.1, 12.7, 17.6, 11.5, 24.2, 17.1,
-        23.9, 14.7, 5.0, 3.1, 17.7, 20.3, 30.2, 5.5
-    ],
+# # Create the listener dataset
+# listener_data = pd.DataFrame({
+#     "weekly_listening_hours": [
+#         9.4, 3.0, 4.6, 29.3, 27.2, 9.6, 31.9, 16.8,
+#         8.2, 12.3, 4.7, 8.8, 32.3, 8.2, 21.8, 1.4,
+#         5.8, 25.3, 22.7, 22.2, 15.7, 2.2, 31.5, 25.1,
+#         2.5, 12.3, 32.4, 4.7, 4.0, 25.9, 4.8, 3.3,
+#         2.2, 4.4, 11.1, 12.7, 17.6, 11.5, 24.2, 17.1,
+#         23.9, 14.7, 5.0, 3.1, 17.7, 20.3, 30.2, 5.5
+#     ],
 
-    "followed_genres_count": [
-        5, 1, 3, 11, 14, 7, 11, 7,
-        4, 8, 1, 4, 12, 7, 12, 3,
-        1, 14, 11, 10, 6, 2, 12, 12,
-        1, 6, 14, 1, 3, 8, 3, 3,
-        1, 2, 6, 5, 4, 5, 12, 5,
-        14, 5, 2, 3, 7, 8, 12, 3
-    ]
-})
+#     "followed_genres_count": [
+#         5, 1, 3, 11, 14, 7, 11, 7,
+#         4, 8, 1, 4, 12, 7, 12, 3,
+#         1, 14, 11, 10, 6, 2, 12, 12,
+#         1, 6, 14, 1, 3, 8, 3, 3,
+#         1, 2, 6, 5, 4, 5, 12, 5,
+#         14, 5, 2, 3, 7, 8, 12, 3
+#     ]
+# })
 
-# Display the first five rows
-print("First 5 Rows:")
-print(listener_data.head())
+# # Display the first five rows
+# print("First 5 Rows:")
+# print(listener_data.head())
 
-# Display the total number of samples
-print("\nTotal Number of Samples:")
-print(listener_data.shape[0])
+# # Display the total number of samples
+# print("\nTotal Number of Samples:")
+# print(listener_data.shape[0])
 
-# Display dataset shape
-print("\nDataset Shape:")
-print(listener_data.shape)
+# # Display dataset shape
+# print("\nDataset Shape:")
+# print(listener_data.shape)
 
-########## Standardize Features ##########
+# ########## Standardize Features ##########
 
-from sklearn.preprocessing import StandardScaler
+# from sklearn.preprocessing import StandardScaler
 
-# Create the scaler
-scaler = StandardScaler()
+# # Create the scaler
+# scaler = StandardScaler()
 
-# Standardize the listener data
-scaled_data = scaler.fit_transform(listener_data)
+# # Standardize the listener data
+# scaled_data = scaler.fit_transform(listener_data)
 
-# Display standardized data
-print("Standardized Data (First 5 Rows):")
-print(scaled_data[:5])
+# # Display standardized data
+# print("Standardized Data (First 5 Rows):")
+# print(scaled_data[:5])
 
-# Display standardized data shape
-print("\nStandardized Data Shape:")
-print(scaled_data.shape)
+# # Display standardized data shape
+# print("\nStandardized Data Shape:")
+# print(scaled_data.shape)
 
-########## Train K-Means Model ##########
+# ########## Train K-Means Model ##########
 
-from sklearn.cluster import KMeans
+# from sklearn.cluster import KMeans
 
-# Create the K-Means model with 3 clusters
-kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)
+# # Create the K-Means model with 3 clusters
+# kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)
 
-# Train the model and predict cluster labels
-cluster_labels = kmeans.fit_predict(scaled_data)
+# # Train the model and predict cluster labels
+# cluster_labels = kmeans.fit_predict(scaled_data)
 
-# Add cluster labels to the original dataset
-listener_data["cluster"] = cluster_labels
+# # Add cluster labels to the original dataset
+# listener_data["cluster"] = cluster_labels
 
-# Display the first 10 rows with cluster labels
-print("Data with Cluster Labels:")
-print(listener_data.head(10))
+# # Display the first 10 rows with cluster labels
+# print("Data with Cluster Labels:")
+# print(listener_data.head(10))
 
-# Display the number of members in each cluster
-print("\nNumber of Members in Each Cluster:")
-print(listener_data["cluster"].value_counts().sort_index())
+# # Display the number of members in each cluster
+# print("\nNumber of Members in Each Cluster:")
+# print(listener_data["cluster"].value_counts().sort_index())
 
-########## Visualize Clusters and Centroids ##########
+# ########## Visualize Clusters and Centroids ##########
 
-import matplotlib.pyplot as plt
+# import matplotlib.pyplot as plt
 
-# Convert centroids back to original feature scale
-centroids_original = scaler.inverse_transform(kmeans.cluster_centers_)
+# # Convert centroids back to original feature scale
+# centroids_original = scaler.inverse_transform(kmeans.cluster_centers_)
 
-# Create scatter plot
-plt.figure(figsize=(10, 6))
+# # Create scatter plot
+# plt.figure(figsize=(10, 6))
 
-plt.scatter(
-    listener_data["weekly_listening_hours"],
-    listener_data["followed_genres_count"],
-    c=cluster_labels,
-    cmap="viridis",
-    s=70,
-    label="Users"
+# plt.scatter(
+#     listener_data["weekly_listening_hours"],
+#     listener_data["followed_genres_count"],
+#     c=cluster_labels,
+#     cmap="viridis",
+#     s=70,
+#     label="Users"
+# )
+
+# # Display cluster centroids
+# plt.scatter(
+#     centroids_original[:, 0],
+#     centroids_original[:, 1],
+#     c="red",
+#     marker="X",
+#     s=250,
+#     label="Centroids"
+# )
+
+# plt.xlabel("Weekly Listening Hours")
+# plt.ylabel("Followed Genres Count")
+# plt.title("K-Means Clustering of Music Listeners")
+# plt.legend()
+# plt.grid(True)
+
+# plt.show()
+
+# # Print centroids in standardized scale
+# print("Centroids in Standardized Scale:")
+# print(kmeans.cluster_centers_)
+
+# # Print centroids in original scale
+# print("\nCentroids in Original Scale:")
+# print(centroids_original)
+
+# ########## Observe Cluster Statistics ##########
+
+# # Calculate mean values and member counts for each cluster
+# cluster_summary = listener_data.groupby("cluster").agg(
+#     mean_listening_hours=("weekly_listening_hours", "mean"),
+#     mean_genres_count=("followed_genres_count", "mean"),
+#     member_count=("cluster", "count")
+# )
+
+# # Display cluster summary
+# print("Cluster Summary:")
+# print(cluster_summary.round(2))
+
+# ########## K-Means with 2 Clusters ##########
+
+# # Create and train the model
+# kmeans_2 = KMeans(n_clusters=2, random_state=42, n_init=10)
+
+# # Predict cluster labels
+# labels_2 = kmeans_2.fit_predict(scaled_data)
+
+# # Convert centroids to original scale
+# centroids_2 = scaler.inverse_transform(kmeans_2.cluster_centers_)
+
+# # Display member counts
+# print("Number of Members in Each Cluster (K=2):")
+# print(pd.Series(labels_2).value_counts().sort_index())
+
+# # Plot the clusters
+# plt.figure(figsize=(10, 6))
+
+# plt.scatter(
+#     listener_data["weekly_listening_hours"],
+#     listener_data["followed_genres_count"],
+#     c=labels_2,
+#     cmap="viridis",
+#     s=70
+# )
+
+# plt.scatter(
+#     centroids_2[:, 0],
+#     centroids_2[:, 1],
+#     c="red",
+#     marker="X",
+#     s=250,
+#     label="Centroids"
+# )
+
+# plt.xlabel("Weekly Listening Hours")
+# plt.ylabel("Followed Genres Count")
+# plt.title("K-Means Clustering (K=2)")
+# plt.legend()
+# plt.grid(True)
+# plt.show()
+
+# ########## K-Means with 6 Clusters ##########
+
+# # Create and train the model
+# kmeans_6 = KMeans(n_clusters=6, random_state=42, n_init=10)
+
+# # Predict cluster labels
+# labels_6 = kmeans_6.fit_predict(scaled_data)
+
+# # Convert centroids to original scale
+# centroids_6 = scaler.inverse_transform(kmeans_6.cluster_centers_)
+
+# # Display member counts
+# print("Number of Members in Each Cluster (K=6):")
+# print(pd.Series(labels_6).value_counts().sort_index())
+
+# # Plot the clusters
+# plt.figure(figsize=(10, 6))
+
+# plt.scatter(
+#     listener_data["weekly_listening_hours"],
+#     listener_data["followed_genres_count"],
+#     c=labels_6,
+#     cmap="viridis",
+#     s=70
+# )
+
+# plt.scatter(
+#     centroids_6[:, 0],
+#     centroids_6[:, 1],
+#     c="red",
+#     marker="X",
+#     s=250,
+#     label="Centroids"
+# )
+
+# plt.xlabel("Weekly Listening Hours")
+# plt.ylabel("Followed Genres Count")
+# plt.title("K-Means Clustering (K=6)")
+# plt.legend()
+# plt.grid(True)
+# plt.show()
+
+
+########## Challenge - Part A: Data Splitting ##########
+
+from sklearn.model_selection import train_test_split
+
+# Separate features and target
+X = smart_home_data.drop("outage_risk", axis=1)
+y = smart_home_data["outage_risk"]
+
+# Split the dataset while preserving class proportions
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.20,
+    random_state=42,
+    stratify=y
 )
 
-# Display cluster centroids
-plt.scatter(
-    centroids_original[:, 0],
-    centroids_original[:, 1],
-    c="red",
-    marker="X",
-    s=250,
-    label="Centroids"
-)
+# Display dataset information
+print("Dataset Shape:", smart_home_data.shape)
+print("Training Samples:", len(X_train))
+print("Testing Samples:", len(X_test))
 
-plt.xlabel("Weekly Listening Hours")
-plt.ylabel("Followed Genres Count")
-plt.title("K-Means Clustering of Music Listeners")
-plt.legend()
-plt.grid(True)
+# Display class distribution
+print("\nOriginal Class Distribution:")
+print(y.value_counts().sort_index())
 
-plt.show()
+print("\nTraining Class Distribution:")
+print(y_train.value_counts().sort_index())
 
-# Print centroids in standardized scale
-print("Centroids in Standardized Scale:")
-print(kmeans.cluster_centers_)
+print("\nTesting Class Distribution:")
+print(y_test.value_counts().sort_index())
 
-# Print centroids in original scale
-print("\nCentroids in Original Scale:")
-print(centroids_original)
+# Display class percentages
+print("\nTraining Class Percentages:")
+print((y_train.value_counts(normalize=True) * 100).sort_index())
 
-########## Observe Cluster Statistics ##########
-
-# Calculate mean values and member counts for each cluster
-cluster_summary = listener_data.groupby("cluster").agg(
-    mean_listening_hours=("weekly_listening_hours", "mean"),
-    mean_genres_count=("followed_genres_count", "mean"),
-    member_count=("cluster", "count")
-)
-
-# Display cluster summary
-print("Cluster Summary:")
-print(cluster_summary.round(2))
-
-########## K-Means with 2 Clusters ##########
-
-# Create and train the model
-kmeans_2 = KMeans(n_clusters=2, random_state=42, n_init=10)
-
-# Predict cluster labels
-labels_2 = kmeans_2.fit_predict(scaled_data)
-
-# Convert centroids to original scale
-centroids_2 = scaler.inverse_transform(kmeans_2.cluster_centers_)
-
-# Display member counts
-print("Number of Members in Each Cluster (K=2):")
-print(pd.Series(labels_2).value_counts().sort_index())
-
-# Plot the clusters
-plt.figure(figsize=(10, 6))
-
-plt.scatter(
-    listener_data["weekly_listening_hours"],
-    listener_data["followed_genres_count"],
-    c=labels_2,
-    cmap="viridis",
-    s=70
-)
-
-plt.scatter(
-    centroids_2[:, 0],
-    centroids_2[:, 1],
-    c="red",
-    marker="X",
-    s=250,
-    label="Centroids"
-)
-
-plt.xlabel("Weekly Listening Hours")
-plt.ylabel("Followed Genres Count")
-plt.title("K-Means Clustering (K=2)")
-plt.legend()
-plt.grid(True)
-plt.show()
-
-########## K-Means with 6 Clusters ##########
-
-# Create and train the model
-kmeans_6 = KMeans(n_clusters=6, random_state=42, n_init=10)
-
-# Predict cluster labels
-labels_6 = kmeans_6.fit_predict(scaled_data)
-
-# Convert centroids to original scale
-centroids_6 = scaler.inverse_transform(kmeans_6.cluster_centers_)
-
-# Display member counts
-print("Number of Members in Each Cluster (K=6):")
-print(pd.Series(labels_6).value_counts().sort_index())
-
-# Plot the clusters
-plt.figure(figsize=(10, 6))
-
-plt.scatter(
-    listener_data["weekly_listening_hours"],
-    listener_data["followed_genres_count"],
-    c=labels_6,
-    cmap="viridis",
-    s=70
-)
-
-plt.scatter(
-    centroids_6[:, 0],
-    centroids_6[:, 1],
-    c="red",
-    marker="X",
-    s=250,
-    label="Centroids"
-)
-
-plt.xlabel("Weekly Listening Hours")
-plt.ylabel("Followed Genres Count")
-plt.title("K-Means Clustering (K=6)")
-plt.legend()
-plt.grid(True)
-plt.show()
-
+print("\nTesting Class Percentages:")
+print((y_test.value_counts(normalize=True) * 100).sort_index())
