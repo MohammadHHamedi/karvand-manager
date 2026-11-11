@@ -491,130 +491,351 @@
 # print("Predicted Ticket Price:", predicted_price[0])
 
 
-########## Question 5: Decision Tree - Cheat Detection ##########
+# ########## Question 5: Decision Tree - Cheat Detection ##########
 
-from sklearn.datasets import make_classification
+# from sklearn.datasets import make_classification
+# import pandas as pd
+
+# # Generate a synthetic dataset
+# X, y = make_classification(
+#     n_samples=400,
+#     n_features=4,
+#     n_informative=3,
+#     n_redundant=0,
+#     n_clusters_per_class=2,
+#     weights=[0.82, 0.18],
+#     flip_y=0.05,
+#     class_sep=0.9,
+#     random_state=42
+# )
+
+# # Define feature names
+# feature_names = [
+#     "accuracy_pct",
+#     "reaction_time_ms",
+#     "headshot_rate_pct",
+#     "reports_count"
+# ]
+
+# # Create a DataFrame
+# cheat_data = pd.DataFrame(X, columns=feature_names)
+
+# # Add the target column
+# cheat_data["is_cheater"] = y
+
+# # Display the first five rows
+# print("First 5 Rows:")
+# print(cheat_data.head())
+
+# # Display dataset shape
+# print("\nDataset Shape:")
+# print(cheat_data.shape)
+
+# # Display class distribution
+# print("\nClass Distribution:")
+# print(cheat_data["is_cheater"].value_counts())
+
+# ########## Split Dataset ##########
+
+# from sklearn.model_selection import train_test_split
+
+# # Separate features and target
+# X = cheat_data[feature_names]
+# y = cheat_data["is_cheater"]
+
+# # Split the dataset
+# X_train, X_test, y_train, y_test = train_test_split(
+#     X,
+#     y,
+#     test_size=0.30,
+#     random_state=42,
+#     stratify=y
+# )
+
+# # Display dataset shapes
+# print("Training Features Shape:", X_train.shape)
+# print("Testing Features Shape:", X_test.shape)
+
+# print("Training Target Shape:", y_train.shape)
+# print("Testing Target Shape:", y_test.shape)
+
+# # Display class distribution in training and testing sets
+# print("\nTraining Class Distribution:")
+# print(y_train.value_counts())
+
+# print("\nTesting Class Distribution:")
+# print(y_test.value_counts())
+
+# ########## Train Three Decision Tree Models ##########
+
+# from sklearn.tree import DecisionTreeClassifier
+# from sklearn.metrics import accuracy_score
+
+# # Create three Decision Tree models
+# model_1 = DecisionTreeClassifier(
+#     max_depth=1,
+#     random_state=42
+# )
+
+# model_2 = DecisionTreeClassifier(
+#     max_depth=4,
+#     random_state=42
+# )
+
+# model_3 = DecisionTreeClassifier(
+#     random_state=42
+# )
+
+# # Train the models
+# model_1.fit(X_train, y_train)
+# model_2.fit(X_train, y_train)
+# model_3.fit(X_train, y_train)
+
+# # Store models
+# models = {
+#     "max_depth=1": model_1,
+#     "max_depth=4": model_2,
+#     "Unlimited Depth": model_3
+# }
+
+# # Evaluate training and testing accuracy
+# for model_name, model in models.items():
+
+#     train_predictions = model.predict(X_train)
+#     test_predictions = model.predict(X_test)
+
+#     train_accuracy = accuracy_score(
+#         y_train,
+#         train_predictions
+#     )
+
+#     test_accuracy = accuracy_score(
+#         y_test,
+#         test_predictions
+#     )
+
+#     print("\nModel:", model_name)
+#     print("Train Accuracy:", train_accuracy)
+#     print("Test Accuracy:", test_accuracy)
+#     print("Train - Test:", train_accuracy - test_accuracy)
+
+
+
+########## Question 6: K-Means - Music Listener Clustering ##########
+
 import pandas as pd
 
-# Generate a synthetic dataset
-X, y = make_classification(
-    n_samples=400,
-    n_features=4,
-    n_informative=3,
-    n_redundant=0,
-    n_clusters_per_class=2,
-    weights=[0.82, 0.18],
-    flip_y=0.05,
-    class_sep=0.9,
-    random_state=42
-)
+# Create the listener dataset
+listener_data = pd.DataFrame({
+    "weekly_listening_hours": [
+        9.4, 3.0, 4.6, 29.3, 27.2, 9.6, 31.9, 16.8,
+        8.2, 12.3, 4.7, 8.8, 32.3, 8.2, 21.8, 1.4,
+        5.8, 25.3, 22.7, 22.2, 15.7, 2.2, 31.5, 25.1,
+        2.5, 12.3, 32.4, 4.7, 4.0, 25.9, 4.8, 3.3,
+        2.2, 4.4, 11.1, 12.7, 17.6, 11.5, 24.2, 17.1,
+        23.9, 14.7, 5.0, 3.1, 17.7, 20.3, 30.2, 5.5
+    ],
 
-# Define feature names
-feature_names = [
-    "accuracy_pct",
-    "reaction_time_ms",
-    "headshot_rate_pct",
-    "reports_count"
-]
-
-# Create a DataFrame
-cheat_data = pd.DataFrame(X, columns=feature_names)
-
-# Add the target column
-cheat_data["is_cheater"] = y
+    "followed_genres_count": [
+        5, 1, 3, 11, 14, 7, 11, 7,
+        4, 8, 1, 4, 12, 7, 12, 3,
+        1, 14, 11, 10, 6, 2, 12, 12,
+        1, 6, 14, 1, 3, 8, 3, 3,
+        1, 2, 6, 5, 4, 5, 12, 5,
+        14, 5, 2, 3, 7, 8, 12, 3
+    ]
+})
 
 # Display the first five rows
 print("First 5 Rows:")
-print(cheat_data.head())
+print(listener_data.head())
+
+# Display the total number of samples
+print("\nTotal Number of Samples:")
+print(listener_data.shape[0])
 
 # Display dataset shape
 print("\nDataset Shape:")
-print(cheat_data.shape)
+print(listener_data.shape)
 
-# Display class distribution
-print("\nClass Distribution:")
-print(cheat_data["is_cheater"].value_counts())
+########## Standardize Features ##########
 
-########## Split Dataset ##########
+from sklearn.preprocessing import StandardScaler
 
-from sklearn.model_selection import train_test_split
+# Create the scaler
+scaler = StandardScaler()
 
-# Separate features and target
-X = cheat_data[feature_names]
-y = cheat_data["is_cheater"]
+# Standardize the listener data
+scaled_data = scaler.fit_transform(listener_data)
 
-# Split the dataset
-X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.30,
-    random_state=42,
-    stratify=y
+# Display standardized data
+print("Standardized Data (First 5 Rows):")
+print(scaled_data[:5])
+
+# Display standardized data shape
+print("\nStandardized Data Shape:")
+print(scaled_data.shape)
+
+########## Train K-Means Model ##########
+
+from sklearn.cluster import KMeans
+
+# Create the K-Means model with 3 clusters
+kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)
+
+# Train the model and predict cluster labels
+cluster_labels = kmeans.fit_predict(scaled_data)
+
+# Add cluster labels to the original dataset
+listener_data["cluster"] = cluster_labels
+
+# Display the first 10 rows with cluster labels
+print("Data with Cluster Labels:")
+print(listener_data.head(10))
+
+# Display the number of members in each cluster
+print("\nNumber of Members in Each Cluster:")
+print(listener_data["cluster"].value_counts().sort_index())
+
+########## Visualize Clusters and Centroids ##########
+
+import matplotlib.pyplot as plt
+
+# Convert centroids back to original feature scale
+centroids_original = scaler.inverse_transform(kmeans.cluster_centers_)
+
+# Create scatter plot
+plt.figure(figsize=(10, 6))
+
+plt.scatter(
+    listener_data["weekly_listening_hours"],
+    listener_data["followed_genres_count"],
+    c=cluster_labels,
+    cmap="viridis",
+    s=70,
+    label="Users"
 )
 
-# Display dataset shapes
-print("Training Features Shape:", X_train.shape)
-print("Testing Features Shape:", X_test.shape)
-
-print("Training Target Shape:", y_train.shape)
-print("Testing Target Shape:", y_test.shape)
-
-# Display class distribution in training and testing sets
-print("\nTraining Class Distribution:")
-print(y_train.value_counts())
-
-print("\nTesting Class Distribution:")
-print(y_test.value_counts())
-
-########## Train Three Decision Tree Models ##########
-
-from sklearn.tree import DecisionTreeClassifier
-from sklearn.metrics import accuracy_score
-
-# Create three Decision Tree models
-model_1 = DecisionTreeClassifier(
-    max_depth=1,
-    random_state=42
+# Display cluster centroids
+plt.scatter(
+    centroids_original[:, 0],
+    centroids_original[:, 1],
+    c="red",
+    marker="X",
+    s=250,
+    label="Centroids"
 )
 
-model_2 = DecisionTreeClassifier(
-    max_depth=4,
-    random_state=42
+plt.xlabel("Weekly Listening Hours")
+plt.ylabel("Followed Genres Count")
+plt.title("K-Means Clustering of Music Listeners")
+plt.legend()
+plt.grid(True)
+
+plt.show()
+
+# Print centroids in standardized scale
+print("Centroids in Standardized Scale:")
+print(kmeans.cluster_centers_)
+
+# Print centroids in original scale
+print("\nCentroids in Original Scale:")
+print(centroids_original)
+
+########## Observe Cluster Statistics ##########
+
+# Calculate mean values and member counts for each cluster
+cluster_summary = listener_data.groupby("cluster").agg(
+    mean_listening_hours=("weekly_listening_hours", "mean"),
+    mean_genres_count=("followed_genres_count", "mean"),
+    member_count=("cluster", "count")
 )
 
-model_3 = DecisionTreeClassifier(
-    random_state=42
+# Display cluster summary
+print("Cluster Summary:")
+print(cluster_summary.round(2))
+
+########## K-Means with 2 Clusters ##########
+
+# Create and train the model
+kmeans_2 = KMeans(n_clusters=2, random_state=42, n_init=10)
+
+# Predict cluster labels
+labels_2 = kmeans_2.fit_predict(scaled_data)
+
+# Convert centroids to original scale
+centroids_2 = scaler.inverse_transform(kmeans_2.cluster_centers_)
+
+# Display member counts
+print("Number of Members in Each Cluster (K=2):")
+print(pd.Series(labels_2).value_counts().sort_index())
+
+# Plot the clusters
+plt.figure(figsize=(10, 6))
+
+plt.scatter(
+    listener_data["weekly_listening_hours"],
+    listener_data["followed_genres_count"],
+    c=labels_2,
+    cmap="viridis",
+    s=70
 )
 
-# Train the models
-model_1.fit(X_train, y_train)
-model_2.fit(X_train, y_train)
-model_3.fit(X_train, y_train)
+plt.scatter(
+    centroids_2[:, 0],
+    centroids_2[:, 1],
+    c="red",
+    marker="X",
+    s=250,
+    label="Centroids"
+)
 
-# Store models
-models = {
-    "max_depth=1": model_1,
-    "max_depth=4": model_2,
-    "Unlimited Depth": model_3
-}
+plt.xlabel("Weekly Listening Hours")
+plt.ylabel("Followed Genres Count")
+plt.title("K-Means Clustering (K=2)")
+plt.legend()
+plt.grid(True)
+plt.show()
 
-# Evaluate training and testing accuracy
-for model_name, model in models.items():
+########## K-Means with 6 Clusters ##########
 
-    train_predictions = model.predict(X_train)
-    test_predictions = model.predict(X_test)
+# Create and train the model
+kmeans_6 = KMeans(n_clusters=6, random_state=42, n_init=10)
 
-    train_accuracy = accuracy_score(
-        y_train,
-        train_predictions
-    )
+# Predict cluster labels
+labels_6 = kmeans_6.fit_predict(scaled_data)
 
-    test_accuracy = accuracy_score(
-        y_test,
-        test_predictions
-    )
+# Convert centroids to original scale
+centroids_6 = scaler.inverse_transform(kmeans_6.cluster_centers_)
 
-    print("\nModel:", model_name)
-    print("Train Accuracy:", train_accuracy)
-    print("Test Accuracy:", test_accuracy)
-    print("Train - Test:", train_accuracy - test_accuracy)
+# Display member counts
+print("Number of Members in Each Cluster (K=6):")
+print(pd.Series(labels_6).value_counts().sort_index())
+
+# Plot the clusters
+plt.figure(figsize=(10, 6))
+
+plt.scatter(
+    listener_data["weekly_listening_hours"],
+    listener_data["followed_genres_count"],
+    c=labels_6,
+    cmap="viridis",
+    s=70
+)
+
+plt.scatter(
+    centroids_6[:, 0],
+    centroids_6[:, 1],
+    c="red",
+    marker="X",
+    s=250,
+    label="Centroids"
+)
+
+plt.xlabel("Weekly Listening Hours")
+plt.ylabel("Followed Genres Count")
+plt.title("K-Means Clustering (K=6)")
+plt.legend()
+plt.grid(True)
+plt.show()
+
