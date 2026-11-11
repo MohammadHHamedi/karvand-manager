@@ -124,219 +124,369 @@
 # print("Intercept:", model.intercept_)
 
 
-# Question 3: Logistic Regression and Imbalanced Data
+# # Question 3: Logistic Regression and Imbalanced Data
+
+# import pandas as pd
+
+# from sklearn.model_selection import train_test_split
+# from sklearn.preprocessing import StandardScaler
+# from sklearn.linear_model import LogisticRegression
+
+# from sklearn.metrics import (
+#     accuracy_score,
+#     precision_score,
+#     recall_score,
+#     f1_score,
+#     confusion_matrix
+# )
+
+
+# # Part 1: Implement
+
+# # 1-a: Create the dataset
+
+# gym_data = pd.DataFrame({
+#     "visits_per_month": [
+#         6,5,0,4,15,12,18,4,17,6,6,0,11,18,8,0,16,12,16,14,
+#         17,13,3,19,13,15,15,4,0,16,18,15,0,11,4,0,0,5,17,15,
+#         17,10,0,6,5,10,14,4,13,19,6,7,17,4,5,17,3,7,0,12,
+#         19,12,1,14,13,9,11,6,8,19,12,8,10,17,14,5,12,7,2,4,
+#         14,12,9,16,11,9,3,10,4,16
+#     ],
+
+#     "avg_session_min": [
+#         51.1,40.8,15.4,74.2,42.2,44.3,26.8,54.0,66.4,56.7,
+#         25.1,18.6,66.3,73.9,48.1,13.9,40.4,27.1,49.5,51.0,
+#         42.2,51.2,13.4,43.6,54.7,49.9,74.3,47.5,11.3,25.4,
+#         51.7,47.2,12.6,32.4,54.5,11.0,13.1,28.6,33.4,45.6,
+#         38.9,64.9,24.3,58.1,42.0,72.3,66.1,53.3,64.1,25.1,
+#         68.6,52.4,49.4,63.6,63.1,62.6,17.9,71.0,13.2,50.1,
+#         59.8,48.8,22.6,27.8,49.8,30.3,51.6,56.8,33.3,54.3,
+#         31.1,52.9,35.4,65.0,37.1,47.1,73.8,59.7,12.0,59.5,
+#         72.2,52.2,62.6,51.2,37.1,46.4,16.8,39.4,37.3,42.7
+#     ],
+
+#     "days_since_last_visit": [
+#         8,10,21,1,10,11,8,1,14,3,7,41,1,6,14,20,8,7,12,14,
+#         2,14,23,12,7,4,10,5,46,4,11,4,58,11,10,26,49,4,14,5,
+#         13,5,43,13,10,7,1,5,2,13,14,11,1,12,3,7,27,3,25,9,
+#         1,5,27,11,8,4,9,0,9,5,12,10,5,1,4,2,12,10,55,10,
+#         8,14,13,8,3,11,34,12,6,8
+#     ],
+
+#     "has_personal_trainer": [
+#         1,1,0,1,1,0,1,1,1,1,1,0,1,0,1,0,1,1,0,1,
+#         1,1,1,1,1,1,0,1,0,1,0,0,0,0,0,1,0,1,0,1,
+#         0,0,0,0,0,1,0,1,0,1,1,1,1,1,0,1,0,1,0,1,
+#         1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,1,0,1,0,1,
+#         0,1,1,0,1,1,0,1,1,0
+#     ],
+
+#     "churned": [
+#         0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,
+#         0,0,1,0,0,0,0,0,1,0,0,0,1,0,0,1,1,0,0,0,
+#         0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,
+#         0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+#         0,1,0,0,0,0,0,0,0,1
+#     ]
+# })
+
+# print("First 5 Rows:")
+# print(gym_data.head())
+
+# print("\nDataset Shape:")
+# print(gym_data.shape)
+
+
+# # Calculate class counts and percentages
+
+# print("\nChurn Counts:")
+# print(gym_data["churned"].value_counts().sort_index())
+
+# print("\nChurn Percentages:")
+# print(
+#     gym_data["churned"]
+#     .value_counts(normalize=True)
+#     .sort_index() * 100
+# )
+
+
+# # 1-b: Split the dataset
+
+# X = gym_data.drop("churned", axis=1)
+# y = gym_data["churned"]
+
+# X_train, X_test, y_train, y_test = train_test_split(
+#     X,
+#     y,
+#     test_size=0.2,
+#     random_state=42,
+#     stratify=y
+# )
+
+# print("\nTraining Samples:", len(X_train))
+# print("Testing Samples:", len(X_test))
+
+
+# # 1-c: Standardize and train the model
+
+# scaler = StandardScaler()
+
+# X_train_scaled = scaler.fit_transform(X_train)
+# X_test_scaled = scaler.transform(X_test)
+
+# model = LogisticRegression()
+
+# model.fit(X_train_scaled, y_train)
+
+# print("\nModel Training Completed!")
+
+
+# # 1-d: Evaluate the model
+
+# y_pred = model.predict(X_test_scaled)
+
+# accuracy = accuracy_score(y_test, y_pred)
+# precision = precision_score(y_test, y_pred, zero_division=0)
+# recall = recall_score(y_test, y_pred, zero_division=0)
+# f1 = f1_score(y_test, y_pred, zero_division=0)
+
+# cm = confusion_matrix(y_test, y_pred)
+
+# print("\nModel Evaluation:")
+# print("Accuracy:", accuracy)
+# print("Precision:", precision)
+# print("Recall:", recall)
+# print("F1 Score:", f1)
+
+# print("\nConfusion Matrix:")
+# print(cm)
+
+
+# # Part 2: Observe
+
+# tn, fp, fn, tp = cm.ravel()
+
+# print("\nConfusion Matrix Details:")
+# print("True Negative (TN):", tn)
+# print("False Positive (FP):", fp)
+# print("False Negative (FN):", fn)
+# print("True Positive (TP):", tp)
+
+
+# # Part 3: Reason
+
+# # 3-a: Check whether the dataset is balanced
+
+# class_percentages = y.value_counts(normalize=True) * 100
+
+# print("\nClass Distribution:")
+# print(class_percentages)
+
+# dummy_accuracy = (y == 0).mean()
+
+# print(
+#     "\nDummy Model Accuracy "
+#     "(Always Predicting 0):",
+#     dummy_accuracy
+# )
+
+
+# # 3-b: Explain Precision, Recall and errors
+
+# print("\nPrecision measures how many predicted churn cases were correct.")
+# print("Recall measures how many actual churn cases were detected.")
+
+# print("False Negative: An at-risk customer is missed.")
+# print("False Positive: A loyal customer is incorrectly flagged.")
+
+
+# # 3-c: Coupon strategy
+
+# print("\nCoupon Strategy:")
+# print(
+#     "False Positive is generally less costly "
+#     "because the customer receives an unnecessary discount."
+# )
+# print(
+#     "False Negative can be more costly because "
+#     "a customer who may leave is not identified."
+# )
+
+
+# # 3-d: Change the classification threshold to 0.3
+
+# y_prob = model.predict_proba(X_test_scaled)[:, 1]
+
+# print("\nPredicted Probabilities:")
+# print(y_prob)
+
+# threshold = 0.3
+
+# y_pred_03 = (y_prob >= threshold).astype(int)
+
+# accuracy_03 = accuracy_score(y_test, y_pred_03)
+# precision_03 = precision_score(y_test, y_pred_03, zero_division=0)
+# recall_03 = recall_score(y_test, y_pred_03, zero_division=0)
+# f1_03 = f1_score(y_test, y_pred_03, zero_division=0)
+
+# cm_03 = confusion_matrix(y_test, y_pred_03)
+
+# print("\nEvaluation with Threshold = 0.3:")
+# print("Accuracy:", accuracy_03)
+# print("Precision:", precision_03)
+# print("Recall:", recall_03)
+# print("F1 Score:", f1_03)
+
+# print("\nConfusion Matrix with Threshold = 0.3:")
+# print(cm_03)
+
+
+########### Question 4: KNN Regression - Flight Ticket Price ###########
 
 import pandas as pd
 
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
-
-from sklearn.metrics import (
-    accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    confusion_matrix
-)
-
-
-# Part 1: Implement
-
-# 1-a: Create the dataset
-
-gym_data = pd.DataFrame({
-    "visits_per_month": [
-        6,5,0,4,15,12,18,4,17,6,6,0,11,18,8,0,16,12,16,14,
-        17,13,3,19,13,15,15,4,0,16,18,15,0,11,4,0,0,5,17,15,
-        17,10,0,6,5,10,14,4,13,19,6,7,17,4,5,17,3,7,0,12,
-        19,12,1,14,13,9,11,6,8,19,12,8,10,17,14,5,12,7,2,4,
-        14,12,9,16,11,9,3,10,4,16
+# Create the flight dataset
+flight_data = pd.DataFrame({
+    "days_before_flight": [
+        26, 64, 81, 82, 56, 14, 77, 34, 72, 83,
+        25, 49, 33, 46, 5, 35, 13, 2, 75, 38,
+        85, 82, 25, 18, 68, 71, 44, 65, 80, 24,
+        28, 71, 11, 58, 28, 45, 15, 8, 56, 80,
+        65, 41, 28, 6, 54, 72, 51, 60, 2, 4,
+        9, 88, 82, 69, 73
     ],
 
-    "avg_session_min": [
-        51.1,40.8,15.4,74.2,42.2,44.3,26.8,54.0,66.4,56.7,
-        25.1,18.6,66.3,73.9,48.1,13.9,40.4,27.1,49.5,51.0,
-        42.2,51.2,13.4,43.6,54.7,49.9,74.3,47.5,11.3,25.4,
-        51.7,47.2,12.6,32.4,54.5,11.0,13.1,28.6,33.4,45.6,
-        38.9,64.9,24.3,58.1,42.0,72.3,66.1,53.3,64.1,25.1,
-        68.6,52.4,49.4,63.6,63.1,62.6,17.9,71.0,13.2,50.1,
-        59.8,48.8,22.6,27.8,49.8,30.3,51.6,56.8,33.3,54.3,
-        31.1,52.9,35.4,65.0,37.1,47.1,73.8,59.7,12.0,59.5,
-        72.2,52.2,62.6,51.2,37.1,46.4,16.8,39.4,37.3,42.7
+    "distance_km": [
+        575, 2245, 1234, 3510, 2458, 1752, 564, 1229, 685, 1291,
+        4245, 718, 319, 3456, 2142, 743, 793, 1140, 1362, 2259,
+        419, 4258, 4171, 3104, 3216, 3504, 2533, 2669, 2088, 4486,
+        930, 4032, 662, 3818, 4016, 3190, 4378, 1985, 1231, 2813,
+        2866, 4244, 2077, 614, 3949, 1424, 4340, 1105, 1929, 2600,
+        3550, 4009, 2305, 2051, 2358
     ],
 
-    "days_since_last_visit": [
-        8,10,21,1,10,11,8,1,14,3,7,41,1,6,14,20,8,7,12,14,
-        2,14,23,12,7,4,10,5,46,4,11,4,58,11,10,26,49,4,14,5,
-        13,5,43,13,10,7,1,5,2,13,14,11,1,12,3,7,27,3,25,9,
-        1,5,27,11,8,4,9,0,9,5,12,10,5,1,4,2,12,10,55,10,
-        8,14,13,8,3,11,34,12,6,8
+    "num_stops": [
+        0, 1, 0, 1, 0, 0, 2, 2, 2, 0,
+        0, 2, 0, 1, 1, 1, 0, 1, 2, 2,
+        2, 2, 0, 1, 2, 2, 0, 0, 2, 1,
+        1, 2, 0, 1, 1, 2, 2, 1, 2, 2,
+        1, 1, 0, 2, 1, 2, 1, 0, 1, 0,
+        2, 0, 2, 2, 1
     ],
 
-    "has_personal_trainer": [
-        1,1,0,1,1,0,1,1,1,1,1,0,1,0,1,0,1,1,0,1,
-        1,1,1,1,1,1,0,1,0,1,0,0,0,0,0,1,0,1,0,1,
-        0,0,0,0,0,1,0,1,0,1,1,1,1,1,0,1,0,1,0,1,
-        1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,1,0,1,0,1,
-        0,1,1,0,1,1,0,1,1,0
-    ],
-
-    "churned": [
-        0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,
-        0,0,1,0,0,0,0,0,1,0,0,0,1,0,0,1,1,0,0,0,
-        0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,
-        0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-        0,1,0,0,0,0,0,0,0,1
+    "ticket_price_usd": [
+        335, 380, 275, 391, 458, 431, 61, 331, 133, 233,
+        683, 214, 308, 506, 476, 298, 402, 480, 162, 390,
+        63, 425, 705, 569, 368, 400, 474, 375, 233, 703,
+        354, 443, 380, 492, 571, 475, 663, 495, 207, 287,
+        401, 595, 453, 357, 544, 189, 552, 254, 476, 609,
+        611, 456, 224, 246, 315
     ]
 })
 
+# Display the first five rows
 print("First 5 Rows:")
-print(gym_data.head())
+print(flight_data.head())
 
+# Display dataset shape
 print("\nDataset Shape:")
-print(gym_data.shape)
+print(flight_data.shape)
 
+from sklearn.model_selection import train_test_split
 
-# Calculate class counts and percentages
+# Separate features and target
+X = flight_data.drop("ticket_price_usd", axis=1)
+y = flight_data["ticket_price_usd"]
 
-print("\nChurn Counts:")
-print(gym_data["churned"].value_counts().sort_index())
-
-print("\nChurn Percentages:")
-print(
-    gym_data["churned"]
-    .value_counts(normalize=True)
-    .sort_index() * 100
-)
-
-
-# 1-b: Split the dataset
-
-X = gym_data.drop("churned", axis=1)
-y = gym_data["churned"]
-
+# Split data into training and testing sets
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
     test_size=0.2,
-    random_state=42,
-    stratify=y
+    random_state=42
 )
 
-print("\nTraining Samples:", len(X_train))
-print("Testing Samples:", len(X_test))
+print("Training Features Shape:", X_train.shape)
+print("Testing Features Shape:", X_test.shape)
 
+print("Training Target Shape:", y_train.shape)
+print("Testing Target Shape:", y_test.shape)
 
-# 1-c: Standardize and train the model
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsRegressor
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
+# Create the scaler
 scaler = StandardScaler()
 
+# Standardize training and testing features
 X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
 
-model = LogisticRegression()
+# Create and train the KNN model
+knn_model = KNeighborsRegressor(n_neighbors=5)
 
-model.fit(X_train_scaled, y_train)
+knn_model.fit(X_train_scaled, y_train)
 
-print("\nModel Training Completed!")
+# Make predictions
+y_pred = knn_model.predict(X_test_scaled)
 
+# Evaluate the model
+mae = mean_absolute_error(y_test, y_pred)
+mse = mean_squared_error(y_test, y_pred)
+r2 = r2_score(y_test, y_pred)
 
-# 1-d: Evaluate the model
+print("Model Evaluation:")
+print("MAE:", mae)
+print("MSE:", mse)
+print("R2 Score:", r2)
 
-y_pred = model.predict(X_test_scaled)
+########## Compare Different K Values ##########
 
-accuracy = accuracy_score(y_test, y_pred)
-precision = precision_score(y_test, y_pred, zero_division=0)
-recall = recall_score(y_test, y_pred, zero_division=0)
-f1 = f1_score(y_test, y_pred, zero_division=0)
+k_values = [1, 3, 5, 7, 9, 15]
 
-cm = confusion_matrix(y_test, y_pred)
+r2_scores = {}
 
-print("\nModel Evaluation:")
-print("Accuracy:", accuracy)
-print("Precision:", precision)
-print("Recall:", recall)
-print("F1 Score:", f1)
+for k in k_values:
 
-print("\nConfusion Matrix:")
-print(cm)
+    model = KNeighborsRegressor(n_neighbors=k)
 
+    model.fit(X_train_scaled, y_train)
 
-# Part 2: Observe
+    predictions = model.predict(X_test_scaled)
 
-tn, fp, fn, tp = cm.ravel()
+    score = r2_score(y_test, predictions)
 
-print("\nConfusion Matrix Details:")
-print("True Negative (TN):", tn)
-print("False Positive (FP):", fp)
-print("False Negative (FN):", fn)
-print("True Positive (TP):", tp)
+    r2_scores[k] = score
 
+    print(f"K={k}, R2 Score={score:.4f}")
 
-# Part 3: Reason
+########## Predict Flight Ticket Price ##########
 
-# 3-a: Check whether the dataset is balanced
+# Find the best K value
+best_k = max(r2_scores, key=r2_scores.get)
 
-class_percentages = y.value_counts(normalize=True) * 100
+print("Best K:", best_k)
 
-print("\nClass Distribution:")
-print(class_percentages)
+# Create the best KNN model
+best_model = KNeighborsRegressor(n_neighbors=best_k)
 
-dummy_accuracy = (y == 0).mean()
+# Train the model
+best_model.fit(X_train_scaled, y_train)
 
-print(
-    "\nDummy Model Accuracy "
-    "(Always Predicting 0):",
-    dummy_accuracy
-)
+# Create new flight data
+new_flight = pd.DataFrame({
+    "days_before_flight": [20],
+    "distance_km": [2000],
+    "num_stops": [1]
+})
 
+# Standardize new flight data
+new_flight_scaled = scaler.transform(new_flight)
 
-# 3-b: Explain Precision, Recall and errors
+# Predict ticket price
+predicted_price = best_model.predict(new_flight_scaled)
 
-print("\nPrecision measures how many predicted churn cases were correct.")
-print("Recall measures how many actual churn cases were detected.")
+print("Predicted Ticket Price:", predicted_price[0])
 
-print("False Negative: An at-risk customer is missed.")
-print("False Positive: A loyal customer is incorrectly flagged.")
-
-
-# 3-c: Coupon strategy
-
-print("\nCoupon Strategy:")
-print(
-    "False Positive is generally less costly "
-    "because the customer receives an unnecessary discount."
-)
-print(
-    "False Negative can be more costly because "
-    "a customer who may leave is not identified."
-)
-
-
-# 3-d: Change the classification threshold to 0.3
-
-y_prob = model.predict_proba(X_test_scaled)[:, 1]
-
-print("\nPredicted Probabilities:")
-print(y_prob)
-
-threshold = 0.3
-
-y_pred_03 = (y_prob >= threshold).astype(int)
-
-accuracy_03 = accuracy_score(y_test, y_pred_03)
-precision_03 = precision_score(y_test, y_pred_03, zero_division=0)
-recall_03 = recall_score(y_test, y_pred_03, zero_division=0)
-f1_03 = f1_score(y_test, y_pred_03, zero_division=0)
-
-cm_03 = confusion_matrix(y_test, y_pred_03)
-
-print("\nEvaluation with Threshold = 0.3:")
-print("Accuracy:", accuracy_03)
-print("Precision:", precision_03)
-print("Recall:", recall_03)
-print("F1 Score:", f1_03)
-
-print("\nConfusion Matrix with Threshold = 0.3:")
-print(cm_03)
