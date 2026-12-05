@@ -1,1 +1,30 @@
 debug.log
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual Environments
+venv/
+.venv/
+
+# Fraud Detection Dataset
+mini-project-01/data/creditcard.csv
+mini-project-01/data/processed/
+
+# Generated Prediction Results
+mini-project-01/reports/prediction_results.csv
+mini-project-01/prediction_results.csv
+mini-project-01/prediction_output.json
+
+# Temporary Test Files
+mini-project-01/test_transaction.json
+mini-project-01/test_output.json
+
+# Duplicate Model Artifacts
+mini-project-01/models/fraud_detection_model.pkl
+mini-project-01/notebooks/models/
+
+# Jupyter Checkpoints
+.ipynb_checkpoints/
