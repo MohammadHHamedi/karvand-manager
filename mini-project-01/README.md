@@ -332,35 +332,118 @@ F1-Score| 0.7684
 
 The selected model is suitable as a baseline fraud detection system. Further improvements could focus on increasing fraud detection while maintaining an acceptable false alarm rate.
 
-8. Running Instructions
+8. How to Run the Project
 
-Requirements
+This project can be run on Windows, macOS, and Linux.
 
-Python 3 and the required Python libraries must be installed.
+8.1. Prerequisites
 
-Install Dependencies
+Before running the project, make sure you have:
 
-From the repository root, run:
+- Python 3 installed.
+- Git installed (if you are cloning the repository).
+- An internet connection for installing the required Python packages.
 
-pip install -r mini-project-01/requirements.txt
+Python 3.10 or newer is recommended.
 
-Run Data Preparation
+Check your Python installation:
+
+Windows (PowerShell or Command Prompt):
+
+py --version
+
+If the "py" command is not available, try:
+
+python --version
+
+macOS / Linux (Terminal):
+
+python3 --version
+
+8.2. Get the Project
+
+If you have not downloaded the project yet, clone the repository and enter its folder:
+
+git clone <repository-url>
+cd <repository-folder>
+
+If you already have the project on your computer, open a terminal in the project root folder (the folder containing "mini-project-01").
+
+8.3. Create a Virtual Environment
+
+Using a virtual environment keeps this project's dependencies separate from other Python projects.
+
+Windows (PowerShell or Command Prompt):
+
+py -3 -m venv .venv
+
+If "py" is not available:
+
+python -m venv .venv
+
+macOS / Linux:
+
+python3 -m venv .venv
+
+8.4. Activate the Virtual Environment
+
+Windows — PowerShell:
+
+.venv\Scripts\Activate.ps1
+
+If PowerShell blocks activation because of the execution policy, run this command for the current terminal session and then activate the environment again:
+
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.venv\Scripts\Activate.ps1
+
+Windows — Command Prompt (CMD):
+
+.venv\Scripts\activate.bat
+
+macOS / Linux:
+
+source .venv/bin/activate
+
+After activation, the terminal usually displays "(.venv)" at the beginning of the command prompt.
+
+8.5. Install Dependencies
+
+Run this command from the project root folder:
+
+python -m pip install --upgrade pip
+python -m pip install -r mini-project-01/requirements.txt
+
+Using "python -m pip" ensures that packages are installed into the active virtual environment.
+
+8.6. Prepare the Dataset
+
+Run the data preparation script from the project root folder:
 
 python mini-project-01/src/data_prep.py
 
-Train the Required Models
+The project uses the Credit Card Fraud Detection dataset. If the script requires the dataset to be downloaded or placed manually, follow the dataset path/configuration used by "data_prep.py".
+
+Dataset source: https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
+
+8.7. Train the Required Machine Learning Models
+
+Run:
 
 python mini-project-01/src/train.py
 
-The training process evaluates the three required models and their experiments, then saves the final KNN model, scaler, and classification threshold.
+This script evaluates the three required models and their experiments, then saves the final KNN model, scaler, and classification threshold.
 
-Train the Bonus Neural Network
+8.8. Train the Bonus Neural Network
+
+To train the PyTorch-based Neural Network, run:
 
 python mini-project-01/src/train_mlp.py
 
-This script trains the PyTorch Neural Network, performs threshold optimization using validation data, evaluates the final model on the test dataset, and saves the trained model and scaler.
+This script trains the Neural Network, performs threshold optimization using validation data, evaluates the final model on the test dataset, and saves the trained model and scaler.
 
-Run Prediction
+8.9. Run Prediction
+
+After training, run:
 
 python mini-project-01/src/predict.py
 
@@ -374,7 +457,9 @@ The prediction script returns:
 - Classification threshold
 - Execution status
 
-Saved Model Files
+8.10. Saved Model Files
+
+The trained model files are saved in:
 
 mini-project-01/
 └── models/
@@ -384,7 +469,23 @@ mini-project-01/
     ├── mlp_model.pth
     └── mlp_scaler.pkl
 
-The KNN model remains the final model used by the prediction script. The Neural Network is saved separately as a bonus model.
+The KNN model is the final model used by the prediction script. The Neural Network is saved separately as a bonus model.
+
+8.11. Deactivate the Virtual Environment
+
+When you finish, you can leave the virtual environment by running:
+
+deactivate
+
+This command is the same on Windows, macOS, and Linux.
+
+8.12. Troubleshooting
+
+- "python" is not recognized (Windows): Install Python and make sure it is added to PATH. You can also try using "py" instead of "python".
+- "python3" is not found (macOS / Linux): Install Python 3 using the package manager or installer for your operating system.
+- Permission error when activating in PowerShell: Use the temporary execution-policy command shown in Section 8.4.
+- A package is missing: Make sure the virtual environment is activated, then run the dependency installation command in Section 8.5 again.
+- A script cannot find a file: Run commands from the project root folder and check that the dataset and required project files are in the locations expected by the scripts.
 
 9. Reflection
 
