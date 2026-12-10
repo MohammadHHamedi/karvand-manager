@@ -522,7 +522,7 @@ Final Conclusion
 
 This project demonstrated the complete machine learning workflow, from data preparation and exploratory analysis to model training, evaluation, experimentation, model selection, and prediction.
 
-KNN with K=5 was selected as the final model based on its test performance and cross-validation results.
+KNN with K=1 was selected as the final model based on its test performance and cross-validation results.
 
 A PyTorch-based Neural Network was also implemented as a bonus model. Threshold optimization improved its performance and demonstrated the trade-off between fraud detection and false alarms.
 
